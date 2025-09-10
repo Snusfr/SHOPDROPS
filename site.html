@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogue Iceberg</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+  header { background: #222; color: white; text-align: center; padding: 20px; }
+  nav { margin: 10px 0; text-align: center; }
+  nav button { padding: 10px 20px; margin: 0 5px; cursor: pointer; border: none; border-radius: 5px; background: #28a745; color: white; }
+  nav button.active { background: #218838; }
+
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 20px; }
+  .product { background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); text-align: center; padding: 15px; }
+  .product img { max-width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; transition: transform 0.3s ease; }
+  .product img:hover { transform: scale(1.05); }
+  .product h3 { font-size: 16px; margin: 10px 0; }
+  .product .price { font-weight: bold; color: #28a745; margin: 5px 0; }
+  .product .offer { color: red; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; }
+  .product .stock { font-size: 14px; margin-bottom: 10px; }
+  .stock.ok { color: green; }
+  .product button { background: #28a745; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; }
+  .product button:hover { background: #218838; }
+
+  #requestFormContainer { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 9999; }
+  #requestForm { background: white; padding: 20px; border-radius: 10px; max-width: 400px; width: 90%; box-sizing: border-box; }
+  #requestForm h2 { margin-top: 0; text-align: center; }
+  #requestForm input, #requestForm textarea { width: 100%; margin-bottom: 10px; padding: 8px; border-radius: 5px; border: 1px solid #ccc; box-sizing: border-box; }
+  #requestForm button { background: #28a745; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; width: 100%; }
+  #requestForm button:hover { background: #218838; }
+  #requestForm .closeBtn { background: #dc3545; margin-top: 5px; }
+  #requestForm .closeBtn:hover { background: #c82333; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .contact { text-align: center; padding: 40px; }
+  .contact h2 { margin-bottom: 20px; }
+  .contact a { display: inline-block; margin: 10px; padding: 10px 20px; border-radius: 5px; text-decoration: none; color: white; }
+  .whatsapp { background: #25D366; }
+  .instagram { background: #E1306C; }
+  .snapchat { background: #FFFC00; color: black; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Catalogue Iceberg</h1>
+  <nav>
+    <button class="tab-btn active" data-tab="snus">Snus</button>
+    <button class="tab-btn" data-tab="puff">Puff</button>
+    <button class="tab-btn" data-tab="energisant">Énergisant</button>
+    <button class="tab-btn" data-tab="contact">Contact</button>
+  </nav>
+</header>
+
+<!-- Onglet Snus -->
+<div id="snus" class="tab-content active">
+  <div class="products-grid">
+    <!-- Tous les produits Snus -->
+    <div class="product"><img src="https://i.postimg.cc/vHJfQ6cH/Kopiaf-VELOMIXPACK-2024-07-05-T135934-393-png.webp"><h3>Iceberg Strawberry Banana Gum</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Strawberry Banana Gum')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/N0nLs30q/Kopiaf-VELOMIXPACK-cf6508f7-d8c0-4c70-a0ae-8dacd1385eda-png.webp"><h3>Iceberg Cherry Apricot Gum</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Cherry Apricot Gum')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/d0VTtRmd/Unknown.jpg"><h3>Iceberg Cherry</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Cherry')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/B63tyxYR/Unknown-1.jpg"><h3>Iceberg Berries</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Berries')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/yxQdk21z/Unknown-2.jpg"><h3>Iceberg Raspberry</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Raspberry')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/vH50tz4k/Unknown-3.jpg"><h3>Iceberg Coconut</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Coconut')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/MKLHxk37/Unknown.jpg"><h3>Iceberg Frosty Mint</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Frosty Mint')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/MZdXPfyr/Unknown-4.jpg"><h3>Iceberg Energy</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Energy')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/yxYx67zP/Unknown-5.jpg"><h3>Iceberg Sweet Mint</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Sweet Mint')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/dVT1VWgz/Unknown-6.jpg"><h3>Iceberg Guava Lime</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Guava Lime')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/sg90scy7/Unknown-8.jpg"><h3>Iceberg Wild Berries</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Wild Berries')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/wBqJYx49/Unknown-9.jpg"><h3>Iceberg Ninja Orange</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Ninja Orange')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/wMv0qcWT/Unknown-10.jpg"><h3>Iceberg Grape</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Grape')">Demander</button></div> 
+    <div class="product"><img src="https://i.postimg.cc/NMxzf0Bb/Unknown-12.jpg"><h3>Iceberg Cola</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Cola')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/N0nLs30q/Unknown-14.jpg"><h3>Iceberg Strawberry Mango Gum</h3><p class="price">10,00 €</p><p class="offer">8 ACHETÉES   = 2 OFFERTES</p><p class="stock ok">En stock</p><button onclick="openForm('Iceberg Strawberry Mango Gum')">Demander</button></div>
+  </div>
+</div>
+
+<!-- Onglet Puff -->
+<div id="puff" class="tab-content">
+  <div class="products-grid">
+    <!-- Tous les produits Puff -->
+    <div class="product"><img src="https://i.postimg.cc/3N68nhWj/Capture-d-cran-2025-09-10-18-38-39.png"><h3>FALCON X JNR - Puff Strawberry Kiwi</h3><p class="price">20,00 €</p><p class="offer">OFFRE SPÉCIALE</p><p class="stock ok">En stock</p><button onclick="openForm('Puff Strawberry Kiwi')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/44BmYKbc/Capture-d-cran-2025-09-10-20-01-26.png"><h3>FALCON X JNR - Puff Blueberry Sour Raspberry</h3><p class="price">20,00 €</p><p class="offer">OFFRE SPÉCIALE</p><p class="stock ok">En stock</p><button onclick="openForm('Puff Blueberry Sour Raspberry')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/vTNY3V3S/Capture-d-cran-2025-09-10-20-03-05.png"><h3>FALCON X JNR - Puff Mint</h3><p class="price">20,00 €</p><p class="offer">OFFRE SPÉCIALE</p><p class="stock ok">En stock</p><button onclick="openForm('Puff Mint')">Demander</button></div>
+  </div>
+</div>
+
+<!-- Onglet Énergisant -->
+<div id="energisant" class="tab-content">
+  <div class="products-grid">
+    <!-- Tous les produits Energisant -->
+    <div class="product"><img src="https://i.postimg.cc/28GMRYYr/Capture-d-cran-2025-09-10-20-15-13.png"><h3>SUPER SHOT - POUDRE ENERGISANTE, Menthe</h3><p class="price">15,00 €</p><p class="offer">OFFRE SPÉCIALE</p><p class="stock ok">En stock</p><button onclick="openForm('SUPER SHOT Menthe')">Demander</button></div>
+    <div class="product"><img src="https://i.postimg.cc/CK36HLGH/Capture-d-cran-2025-09-10-20-15-28.png"><h3>SUPER SHOT - POUDRE ENERGISANTE, Passion Fruit</h3><p class="price">15,00 €</p><p class="offer">OFFRE SPÉCIALE</p><p class="stock ok">En stock</p><button onclick="openForm('SUPER SHOT Passion Fruit')">Demander</button></div>
+  </div>
+</div>
+
+<!-- Onglet Contact -->
+<div id="contact" class="tab-content">
+  <div class="contact">
+    <h2>Contactez-nous</h2>
+    <a href="https://wa.me/33612345678" target="_blank" class="whatsapp">WhatsApp</a>
+    <a href="https://instagram.com/toncompte" target="_blank" class="instagram">Instagram</a>
+    <a href="https://snapchat.com/add/toncompte" target="_blank" class="snapchat">Snapchat</a>
+  </div>
+</div>
+
+<!-- Formulaire modal -->
+<div id="requestFormContainer">
+  <form id="requestForm" action="https://formspree.io/f/mnnbwobb" method="POST">
+    <h2>Demande de produit</h2>
+    <input type="text" name="prenom" placeholder="Prénom" required>
+    <input type="text" name="nom" placeholder="Nom" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="tel" name="telephone" placeholder="Téléphone" required>
+    <input type="text" name="ville" placeholder="Ville / Endroit de vie" required>
+    <input type="text" name="produit" id="produitInput" placeholder="Produit demandé" readonly required>
+    <input type="number" name="quantite" placeholder="Quantité" required>
+    <textarea name="message" placeholder="Message / Remarques"></textarea>
+    <button type="submit">Envoyer</button>
+    <button type="button" class="closeBtn" onclick="closeForm()">Annuler</button>
+  </form>
+</div>
+
+<script>
+  // Gestion des onglets
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.getAttribute('data-tab');
+      tabContents.forEach(c => c.classList.remove('active'));
+      document.getElementById(target).classList.add('active');
+    });
+  });
+
+  // Formulaire modal
+  function openForm(product) {
+    document.getElementById('requestFormContainer').style.display = 'flex';
+    document.getElementById('produitInput').value = product;
+  }
+  function closeForm() {
+    document.getElementById('requestFormContainer').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
